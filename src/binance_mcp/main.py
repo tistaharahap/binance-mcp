@@ -5,7 +5,7 @@ from fastmcp import FastMCP
 
 from binance_mcp.models import BinanceConnectivityResponse, BinanceServerTimeResponse, DateTimeResponse
 from binance_mcp.settings import mcp_settings
-from binance_mcp.tools import timestamp
+from binance_mcp.tools import spot, timestamp
 
 # Initialize the FastMCP server
 mcp = FastMCP(name="binance-mcp")
@@ -26,28 +26,28 @@ def get_current_datetime() -> DateTimeResponse:
 
 
 @mcp.tool()
-def binance_test_connectivity() -> BinanceConnectivityResponse:
+def spot_test_connectivity() -> BinanceConnectivityResponse:
     """
-    Test connectivity to the Binance API.
+    Test connectivity to the Binance Spot API.
 
     Returns:
         BinanceConnectivityResponse: Object containing:
             - timestamp: ISO8601 timestamp of the connectivity check
             - reachable: True if connectivity is successful, False otherwise
     """
-    return timestamp.binance_test_connectivity()
+    return spot.spot_test_connectivity()
 
 
 @mcp.tool()
 def get_binance_server_time() -> BinanceServerTimeResponse:
     """
-    Get the current server time from Binance.
+    Get the current server time from Binance Spot API.
 
     Returns:
         BinanceServerTimeResponse: Object containing:
             - server_time: Unix timestamp in milliseconds representing the Binance server time
     """
-    return timestamp.binance_server_time()
+    return spot.spot_server_time()
 
 
 async def main() -> None:
